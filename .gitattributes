@@ -10,3 +10,4 @@
 /frontend/test export-ignore
 /frontend/stryker.config.json export-ignore
 /frontend/playwright.config.ts export-ignore
+.moodle-plugin-ci.yml export-ignore

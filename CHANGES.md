@@ -1,5 +1,12 @@
 # Changes
 
+## Unreleased
+
+- The editor and the run history show names (Ines Moreau, Year one: Foundations of research) instead of id numbers, and say each step in words.
+- The editor works on a phone: the list of steps swipes sideways and the canvas is shorter.
+- On a phone, each table row reads as a card, so no column or button is cut off. Screen readers still get a table.
+- Colours follow the site theme on Moodle 5.x.
+
 ## 1.0.0 (2026-11-08)
 
 First stable release.

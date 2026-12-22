@@ -16,6 +16,7 @@
 
 namespace tool_autoflow\output;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\output\workflow_list::class)]
 /**
  * Tests for the data behind the workflow list.
  *

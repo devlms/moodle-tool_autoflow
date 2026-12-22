@@ -18,6 +18,7 @@ declare(strict_types=1);
 
 namespace tool_autoflow\local\engine;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\local\engine\cron_expression::class)]
 /**
  * Tests for five-field cron expressions.
  *
@@ -86,6 +87,7 @@ final class cron_expression_test extends \basic_testcase {
         ];
     }
 
+    #[\PHPUnit\Framework\Attributes\DataProvider('matches_cases')]
     /**
      * Matching single moments.
      *
@@ -170,6 +172,7 @@ final class cron_expression_test extends \basic_testcase {
         ];
     }
 
+    #[\PHPUnit\Framework\Attributes\DataProvider('invalid_cases')]
     /**
      * Invalid expressions are refused with a clear message.
      *

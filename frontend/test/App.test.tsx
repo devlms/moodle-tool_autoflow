@@ -32,7 +32,7 @@ const strings: Record<string, string> = {
 };
 
 const data = (overrides: Partial<EditorData> = {}): EditorData => ({
-  id: 0, name: '', enabled: false, graph: { nodes: [], edges: [] }, nodetypes, events: ['\\core\\event\\user_created'], functions: ['core_webservice_get_site_info'], strings,
+  id: 0, name: '', enabled: false, graph: { nodes: [], edges: [] }, nodetypes, events: ['\\core\\event\\user_created'], functions: ['core_webservice_get_site_info'], strings, names: {},
   runasuserid: 2, runasname: 'Admin User', canchooserunas: false,
   ...overrides,
 });

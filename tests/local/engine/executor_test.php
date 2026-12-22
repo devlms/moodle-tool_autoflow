@@ -23,6 +23,12 @@ use tool_autoflow\local\engine\nodes\log_node;
 use tool_autoflow\local\engine\nodes\set_variable_node;
 use tool_autoflow\local\engine\nodes\trigger_node;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\local\engine\executor::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\local\engine\registry::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\local\engine\run_result::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\local\engine\nodes\trigger_node::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\local\engine\nodes\log_node::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\local\engine\nodes\set_variable_node::class)]
 /**
  * Tests for the workflow executor.
  *

@@ -59,19 +59,41 @@ export function connectionToEdge(c: Connection): Edge {
 /** Longest summary shown on a node, in characters. */
 const SUMMARY_LENGTH = 48;
 
+/** What the server knows about a graph in words: phrases for placeholders and names for ids. */
+export interface Words {
+  strings: Record<string, string>;
+  names: Record<string, string>;
+}
+
+const PLACEHOLDER = /\{\{\s*([\w.]+)\s*\}\}/g;
+
+/** "{{trigger.courseid}}" as "the course"; placeholders without a phrase keep their last part. */
+function sayPlaceholders(text: string, strings: Record<string, string>): string {
+  return text.replace(PLACEHOLDER, (_, path: string) => strings[`ph:${path}`] ?? path.split('.').slice(-1)[0].replace(/_/g, ' '));
+}
+
+/** "\\core\\event\\user_created" as "user created", for an event picked before its name was loaded. */
+function sayEvent(value: string): string {
+  return value.split('\\').slice(-1)[0].replace(/_/g, ' ');
+}
+
 /**
- * One line saying what a node will do: its filled settings in order, with option labels,
- * leaving out JSON settings. Empty when nothing is filled in yet.
+ * One line saying what a node will do: its filled settings in order, with option labels, names for ids and
+ * words for placeholders, leaving out JSON settings. Empty when nothing is filled in yet.
  */
-export function nodeSummary(info: NodeTypeInfo | undefined, params: Record<string, unknown>): string {
+export function nodeSummary(info: NodeTypeInfo | undefined, params: Record<string, unknown>, words: Words = { strings: {}, names: {} }): string {
+  // A condition's right side is whatever its left side is about: "{{trigger.courseid}} is equal to 7" is a course.
+  const about = /(\w+)\s*\}\}$/.exec(String(params.left ?? ''))?.[1];
   const parts = (info?.params ?? [])
     .filter((p) => p.kind !== 'json')
     .map((p) => {
       const value = params[p.name];
       const text = typeof value === 'string' || typeof value === 'number' ? String(value).trim() : '';
-      return p.optionlabels[text] ?? text;
+      const field = p.name === 'right' && about ? about : p.name;
+      const known = words.names[`${field}:${text}`] ?? p.optionlabels[text];
+      return known ?? (p.kind === 'event' ? sayEvent(text) : sayPlaceholders(text, words.strings));
     })
     .filter((text) => text !== '');
-  const summary = parts.join(' ');
+  const summary = parts.join(params.left === undefined ? ', ' : ' ');
   return summary.length > SUMMARY_LENGTH ? `${summary.slice(0, SUMMARY_LENGTH - 1)}…` : summary;
 }

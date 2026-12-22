@@ -16,6 +16,7 @@
 
 namespace tool_autoflow\output;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\output\run_list::class)]
 /**
  * Tests for the data behind the run history page.
  *
@@ -84,11 +85,27 @@ final class run_list_test extends \advanced_testcase {
         $this->assertSame('Done', $steps[1]['statuslabel']);
         $this->assertFalse($steps[1]['failed']);
         $this->assertSame([
-            ['name' => 'userid', 'value' => '4'],
-            ['name' => 'courseid', 'value' => '3'],
-            ['name' => 'role', 'value' => 'student'],
+            ['name' => 'User', 'value' => 'id 4'],
+            ['name' => 'Course', 'value' => 'id 3'],
+            ['name' => 'Role', 'value' => 'student'],
         ], $steps[1]['fields']);
         $this->assertTrue($steps[1]['hasfields']);
+    }
+
+    public function test_steps_name_the_people_and_places_they_touched(): void {
+        $this->resetAfterTest();
+        $gen = $this->getDataGenerator();
+        $user = $gen->create_user(['firstname' => 'Omar', 'lastname' => 'Haddad']);
+        $course = $gen->create_course(['fullname' => 'Year one & more']);
+        $group = $gen->create_group(['courseid' => $course->id, 'name' => 'Group A']);
+        $names = new \tool_autoflow\local\names();
+        $this->assertSame('Omar Haddad', $names->of('userid', (string) $user->id));
+        $this->assertSame('Omar Haddad', $names->of('relateduserid', $user->id));
+        $this->assertSame('Year one & more', $names->of('courseid', $course->id));
+        $this->assertSame('Group A', $names->of('groupid', $group->id));
+        $this->assertNull($names->of('courseid', 999999));
+        $this->assertNull($names->of('courseid', '{{trigger.courseid}}'));
+        $this->assertNull($names->of('messageid', 5));
     }
 
     public function test_trigger_step_keeps_its_data_behind_the_raw_toggle_only(): void {
@@ -142,9 +159,9 @@ final class run_list_test extends \advanced_testcase {
         ])]);
         $step = $data['runs'][0]['steps'][0];
         $values = array_column($step['fields'], 'value', 'name');
-        $this->assertSame('200', $values['status']);
-        $this->assertSame('{"ok":true}', $values['body']);
-        $this->assertSame('false', $values['flag']);
+        $this->assertSame('200', $values['Status']);
+        $this->assertSame('{"ok":true}', $values['Reply']);
+        $this->assertSame('No', $values['flag']);
         $this->assertLessThanOrEqual(121, \core_text::strlen($values['text']));
         $this->assertStringContainsString('"body"', $step['raw']);
     }

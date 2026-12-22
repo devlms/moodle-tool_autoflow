@@ -19,6 +19,9 @@ namespace tool_autoflow\local\nodes;
 use tool_autoflow\local\engine\node_failed;
 use tool_autoflow\local\engine\param;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\local\nodes\enrol_user_node::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\local\nodes\call_function_node::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\local\nodes\node_values::class)]
 /**
  * Tests for the node that enrols a user in a course.
  *

@@ -18,6 +18,8 @@ namespace tool_autoflow\local;
 
 use tool_autoflow\task\run_workflow;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\local\runner::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\task\run_workflow::class)]
 /**
  * Tests for queueing and running workflows.
  *

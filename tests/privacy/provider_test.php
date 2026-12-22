@@ -22,6 +22,7 @@ use core_privacy\local\request\approved_userlist;
 use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\privacy\provider::class)]
 /**
  * Tests for the privacy provider.
  *

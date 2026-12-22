@@ -29,6 +29,8 @@ export interface EditorData {
   events: string[];
   functions: string[];
   strings: Record<string, string>;
+  /** Names of the ids in the graph, keyed "field:value", such as "courseid:7". */
+  names: Record<string, string>;
   /** Who the workflow runs as, and whether the current user may pick someone else. */
   runasuserid: number;
   runasname: string;

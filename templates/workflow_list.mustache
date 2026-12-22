@@ -38,33 +38,33 @@
     }
 }}
 <div class="tool_autoflow-list" data-region="workflow-list">
-    <p><a class="btn btn-primary" href="{{newurl}}" data-testid="new-workflow">{{#str}}newworkflow, tool_autoflow{{/str}}</a></p>
+    <p class="my-3"><a class="btn btn-primary" href="{{newurl}}" data-testid="new-workflow">{{#str}}newworkflow, tool_autoflow{{/str}}</a></p>
     {{#hasworkflows}}
-    <table class="table generaltable tool_autoflow-table">
-        <thead>
-            <tr>
-                <th scope="col">{{#str}}name{{/str}}</th>
-                <th scope="col">{{#str}}trigger, tool_autoflow{{/str}}</th>
-                <th scope="col">{{#str}}runsas, tool_autoflow{{/str}}</th>
-                <th scope="col">{{#str}}status{{/str}}</th>
-                <th scope="col">{{#str}}lastrun, tool_autoflow{{/str}}</th>
-                <th scope="col">{{#str}}actions, tool_autoflow{{/str}}</th>
+    <table role="table" class="table generaltable tool_autoflow-table">
+        <thead role="rowgroup">
+            <tr role="row">
+                <th scope="col" role="columnheader">{{#str}}name{{/str}}</th>
+                <th scope="col" role="columnheader">{{#str}}trigger, tool_autoflow{{/str}}</th>
+                <th scope="col" role="columnheader">{{#str}}runsas, tool_autoflow{{/str}}</th>
+                <th scope="col" role="columnheader">{{#str}}status{{/str}}</th>
+                <th scope="col" role="columnheader">{{#str}}lastrun, tool_autoflow{{/str}}</th>
+                <th scope="col" role="columnheader">{{#str}}actions, tool_autoflow{{/str}}</th>
             </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
             {{#workflows}}
-            <tr data-workflowid="{{id}}">
-                <td><a href="{{editurl}}" class="tool_autoflow-name-link">{{name}}</a></td>
-                <td>{{trigger}}</td>
-                <td>{{runas}}</td>
-                <td><span class="{{statusbadge}}">{{statuslabel}}</span></td>
-                <td>
+            <tr role="row" data-workflowid="{{id}}">
+                <td role="cell"><a href="{{editurl}}" class="tool_autoflow-name-link">{{name}}</a></td>
+                <td role="cell" data-label="{{#str}}trigger, tool_autoflow{{/str}}">{{trigger}}</td>
+                <td role="cell" data-label="{{#str}}runsas, tool_autoflow{{/str}}">{{runas}}</td>
+                <td role="cell" data-label="{{#str}}status{{/str}}"><span class="{{statusbadge}}">{{statuslabel}}</span></td>
+                <td role="cell" data-label="{{#str}}lastrun, tool_autoflow{{/str}}"><div>
                     {{#hasrun}}
                     <a href="{{runsurl}}" class="tool_autoflow-lastrun"><span class="{{lastbadge}}">{{laststatus}}</span> <span title="{{lastrunfull}}">{{lastrun}}</span></a>
                     {{/hasrun}}
                     {{^hasrun}}<span class="text-muted">{{lastrun}}</span>{{/hasrun}}
-                </td>
-                <td class="tool_autoflow-actions">
+                </div></td>
+                <td role="cell" class="tool_autoflow-actions">
                     <a href="{{runurl}}" class="btn btn-sm btn-outline-secondary" data-testid="run-now">{{#str}}runnow, tool_autoflow{{/str}}</a>
                     <a href="{{runsurl}}" class="btn btn-sm btn-link" data-testid="run-history">{{#str}}runs, tool_autoflow{{/str}}</a>
                     <a href="{{deleteurl}}" class="btn btn-sm btn-link text-danger">{{#str}}delete{{/str}}</a>

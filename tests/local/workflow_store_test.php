@@ -16,6 +16,7 @@
 
 namespace tool_autoflow\local;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\local\workflow_store::class)]
 /**
  * Tests for saving and loading workflows.
  *

@@ -18,6 +18,7 @@ declare(strict_types=1);
 
 namespace tool_autoflow\local\engine;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\local\engine\template::class)]
 /**
  * Tests for the placeholder template renderer.
  *

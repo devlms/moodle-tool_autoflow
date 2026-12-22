@@ -20,19 +20,20 @@ import type { Client, EditorData, NodeTypeInfo, ParamInfo, RunAs, SaveProblem } 
 interface Labels {
   types: Map<string, NodeTypeInfo>;
   strings: Record<string, string>;
+  names: Record<string, string>;
   marked: Set<string>;
 }
 
-const LabelsContext = createContext<Labels>({ types: new Map(), strings: {}, marked: new Set() });
+const LabelsContext = createContext<Labels>({ types: new Map(), strings: {}, names: {}, marked: new Set() });
 
 /** A node on the canvas: its label, an input handle unless it is a trigger, and one output per branch. */
 function NodeView({ id, data, selected }: NodeProps<FlowNode>) {
-  const { types, strings, marked } = useContext(LabelsContext);
+  const { types, strings, names, marked } = useContext(LabelsContext);
   const info = types.get(data.nodetype);
   const branches = info?.branches ?? [];
   const classes = ['tool_autoflow-node', `is-${info?.category ?? 'unknown'}`, selected ? 'is-selected' : '',
     marked.has(id) ? 'has-problem' : ''];
-  const summary = nodeSummary(info, data.params) || data.nodetype;
+  const summary = nodeSummary(info, data.params, { strings, names }) || data.nodetype;
   return (
     <div data-testid={`node-${id}`} className={classes.filter(Boolean).join(' ')}>
       {!isTrigger(data.nodetype) && <Handle type="target" position={Position.Top} />}
@@ -214,7 +215,7 @@ export function App({ client, workflowid }: AppProps) {
   };
 
   return (
-    <LabelsContext.Provider value={{ types, strings, marked }}>
+    <LabelsContext.Provider value={{ types, strings, names: data.names, marked }}>
       <div className="tool_autoflow-editor">
         <div className="tool_autoflow-toolbar">
           <div className="tool_autoflow-toolbar-main">

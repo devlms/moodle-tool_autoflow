@@ -80,11 +80,11 @@ describe('nodeSummary', () => {
   };
 
   it('joins the filled settings in order, with option labels, skipping JSON', () => {
-    expect(nodeSummary(http, { method: 'post', url: 'https://x.test/a', body: { a: 1 } })).toBe('POST https://x.test/a');
+    expect(nodeSummary(http, { method: 'post', url: 'https://x.test/a', body: { a: 1 } })).toBe('POST, https://x.test/a');
   });
 
   it('uses the raw value when an option has no label, and numbers as text', () => {
-    expect(nodeSummary(http, { method: 'get', url: 5 })).toBe('get 5');
+    expect(nodeSummary(http, { method: 'get', url: 5 })).toBe('get, 5');
   });
 
   it('skips blank values', () => {
@@ -96,6 +96,29 @@ describe('nodeSummary', () => {
     expect(summary).toHaveLength(48);
     expect(summary.endsWith('…')).toBe(true);
     expect(nodeSummary(http, { url: 'b'.repeat(48) })).toBe('b'.repeat(48));
+  });
+
+  it('says placeholders and ids in words when it knows them', () => {
+    const enrol: NodeTypeInfo = {
+      type: 'moodle.enrol_user', label: 'Enrol', description: '', category: 'moodle', branches: [],
+      params: ['userid', 'courseid'].map((name) => ({ name, kind: 'text', required: true, options: [], label: name, optionlabels: {} })),
+    };
+    const words = { strings: { 'ph:trigger.relateduserid': 'the user in the event' }, names: { 'courseid:7': 'Year one' } };
+    expect(nodeSummary(enrol, { userid: '{{trigger.relateduserid}}', courseid: '7' }, words)).toBe('the user in the event, Year one');
+    expect(nodeSummary(enrol, { userid: '{{vars.my_token}}', courseid: 8 }, words)).toBe('my token, 8');
+  });
+
+  it('names the course a condition compares with, and joins a comparison without commas', () => {
+    const cond: NodeTypeInfo = {
+      type: 'logic.condition', label: 'Condition', description: '', category: 'logic', branches: ['true', 'false'],
+      params: [
+        { name: 'left', kind: 'text', required: true, options: [], label: 'Value', optionlabels: {} },
+        { name: 'operator', kind: 'select', required: true, options: ['eq'], label: 'Operator', optionlabels: { eq: 'is equal to' } },
+        { name: 'right', kind: 'text', required: false, options: [], label: 'Compare with', optionlabels: {} },
+      ],
+    };
+    const words = { strings: { 'ph:trigger.courseid': 'the course' }, names: { 'courseid:7': 'Year one' } };
+    expect(nodeSummary(cond, { left: '{{trigger.courseid}}', operator: 'eq', right: '7' }, words)).toBe('the course is equal to Year one');
   });
 
   it('is empty without settings or a known type', () => {

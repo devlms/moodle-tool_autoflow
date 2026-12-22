@@ -21,6 +21,11 @@ use tool_autoflow\local\workflow_store;
 use tool_autoflow\local\workflow_store_test;
 use tool_autoflow\task\run_workflow as run_task;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\external\get_editor::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\external\save_workflow::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\external\run_workflow::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\external\search_users::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\local\node_catalogue::class)]
 /**
  * Tests for the web service functions the editor calls.
  *
@@ -80,6 +85,22 @@ final class external_test extends \advanced_testcase {
         sort($sorted);
         $this->assertSame($sorted, $functions);
         $this->assertSame('Save', json_decode($result['strings'], true)['save']);
+    }
+
+    public function test_get_editor_sends_names_for_the_ids_in_the_graph(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $course = $this->getDataGenerator()->create_course(['fullname' => 'Year one']);
+        $graph = json_encode(['nodes' => [
+            ['id' => 't', 'type' => 'trigger.event', 'data' => ['params' => ['eventname' => '\\core\\event\\course_completed']]],
+            ['id' => 'c', 'type' => 'logic.condition', 'data' => ['params' => [
+                'left' => '{{trigger.courseid}}', 'operator' => 'eq', 'right' => (string) $course->id]]],
+        ], 'edges' => [['id' => 'e', 'source' => 't', 'target' => 'c']]]);
+        $id = \tool_autoflow\local\workflow_store::save(0, 'Names', $graph, false)['id'];
+        $result = external_api::clean_returnvalue(get_editor::execute_returns(), get_editor::execute($id));
+        $names = json_decode($result['names'], true);
+        $this->assertSame('Year one', $names['courseid:' . $course->id]);
+        $this->assertSame('Course completed', $names['eventname:\\core\\event\\course_completed']);
     }
 
     public function test_get_editor_returns_a_saved_workflow(): void {

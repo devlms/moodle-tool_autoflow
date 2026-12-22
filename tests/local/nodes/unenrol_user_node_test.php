@@ -19,6 +19,7 @@ namespace tool_autoflow\local\nodes;
 use tool_autoflow\local\engine\node_failed;
 use tool_autoflow\local\engine\param;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\local\nodes\unenrol_user_node::class)]
 /**
  * Tests for the node that removes a manual enrolment.
  *

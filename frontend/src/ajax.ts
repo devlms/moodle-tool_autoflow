@@ -35,12 +35,13 @@ export async function callService<T>(methodname: string, args: Record<string, un
   return reply.data as T;
 }
 
-interface RawEditorData extends Omit<EditorData, 'graph' | 'nodetypes' | 'events' | 'functions' | 'strings'> {
+interface RawEditorData extends Omit<EditorData, 'graph' | 'nodetypes' | 'events' | 'functions' | 'strings' | 'names'> {
   graph: string;
   nodetypes: string;
   events: string;
   functions: string;
   strings: string;
+  names: string;
 }
 
 /** The real client, talking to Moodle. */
@@ -54,6 +55,7 @@ export const moodleClient: Client = {
       events: JSON.parse(raw.events),
       functions: JSON.parse(raw.functions),
       strings: JSON.parse(raw.strings),
+      names: JSON.parse(raw.names),
     };
   },
   save(request: SaveRequest) {

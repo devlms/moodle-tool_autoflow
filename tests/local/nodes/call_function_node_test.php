@@ -22,6 +22,7 @@ use tool_autoflow\local\engine\node_failed;
 use tool_autoflow\local\engine\param;
 use tool_autoflow\local\node_catalogue;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\local\nodes\call_function_node::class)]
 /**
  * Tests for the node that calls any Moodle web service function.
  *

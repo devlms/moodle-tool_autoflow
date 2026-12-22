@@ -19,6 +19,7 @@ namespace tool_autoflow\local;
 use tool_autoflow\task\check_schedules;
 use tool_autoflow\task\run_workflow;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\task\check_schedules::class)]
 /**
  * Tests for the task that starts scheduled workflows.
  *

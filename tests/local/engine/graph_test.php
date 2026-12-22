@@ -18,6 +18,7 @@ declare(strict_types=1);
 
 namespace tool_autoflow\local\engine;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\local\engine\graph::class)]
 /**
  * Tests for graph parsing and validation. The rules match frontend/src/graph.ts.
  *

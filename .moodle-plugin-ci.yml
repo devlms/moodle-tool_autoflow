@@ -1,0 +1,5 @@
+filter:
+  notPaths:
+    - vendor
+    - node_modules
+    - frontend/node_modules

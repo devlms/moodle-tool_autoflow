@@ -19,6 +19,8 @@ namespace tool_autoflow\local\nodes;
 use tool_autoflow\local\engine\node_failed;
 use tool_autoflow\local\engine\param;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\local\nodes\add_to_group_node::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\local\nodes\node_values::class)]
 /**
  * Tests for the node that adds a user to a group.
  *

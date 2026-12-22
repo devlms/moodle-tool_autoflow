@@ -35,6 +35,9 @@ class run_list implements renderable, templatable {
     /** @var int Longest value shown inline before it is cut. */
     private const MAXVALUE = 120;
 
+    /** @var \tool_autoflow\local\names Names for the ids in step results. */
+    private \tool_autoflow\local\names $names;
+
     /** @var string Active filter. */
     private string $filter;
 
@@ -55,6 +58,7 @@ class run_list implements renderable, templatable {
         /** @var int Current time. */
         private readonly int $now,
     ) {
+        $this->names = new \tool_autoflow\local\names();
         $this->filter = in_array($filter, self::FILTERS, true) ? $filter : 'all';
     }
 
@@ -131,7 +135,10 @@ class run_list implements renderable, templatable {
         // A trigger's data is the event as Moodle records it; it is noise in the summary, so it stays in the raw view.
         $istrigger = str_starts_with((string) ($step['type'] ?? ''), 'trigger.');
         foreach ($istrigger ? [] : $output as $name => $value) {
-            $fields[] = ['name' => (string) $name, 'value' => $this->shorten($value)];
+            $fields[] = [
+                'name' => display::string_or('field:' . $name, (string) $name),
+                'value' => $this->names->of((string) $name, $value) ?? $this->unnamed((string) $name, $value),
+            ];
         }
         $branch = $step['branch'] ?? null;
         $branchlabel = $branch === null ? '' : display::string_or('branch:' . $branch, (string) $branch);
@@ -168,6 +175,18 @@ class run_list implements renderable, templatable {
     }
 
     /**
+     * A value nothing is named after: ids say that they are ids, everything else is short text.
+     *
+     * @param string $name
+     * @param mixed $value
+     * @return string
+     */
+    private function unnamed(string $name, $value): string {
+        $text = $this->shorten($value);
+        return str_ends_with($name, 'id') && ctype_digit($text) ? get_string('field:id', 'tool_autoflow', $text) : $text;
+    }
+
+    /**
      * A value as short text: scalars as they are, lists and objects as compact JSON.
      *
      * @param mixed $value
@@ -175,7 +194,7 @@ class run_list implements renderable, templatable {
      */
     private function shorten($value): string {
         if (is_bool($value)) {
-            $text = $value ? 'true' : 'false';
+            $text = get_string($value ? 'yes' : 'no');
         } else if (is_scalar($value) || $value === null) {
             $text = (string) $value;
         } else {

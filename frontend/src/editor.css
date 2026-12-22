@@ -3,12 +3,12 @@
  * Bootstrap 5, so the few utilities that only exist in one of them (screen reader text, monospace) are defined here.
  */
 .tool_autoflow-editor {
-    --af-trigger: #0f6cbf;
+    --af-trigger: var(--bs-primary, #0f6cbf);
     --af-logic: #a35200;
     --af-action: #6f42c1;
-    --af-moodle: #357a32;
-    --af-border: #dee2e6;
-    --af-muted: #5b6269;
+    --af-moodle: var(--bs-success, #357a32);
+    --af-border: var(--bs-border-color, #dee2e6);
+    --af-muted: var(--bs-secondary-color, #5b6269);
 }
 
 .tool_autoflow-sr {
@@ -67,7 +67,7 @@
     width: 1.5rem;
     height: 1.5rem;
     margin: 0;
-    accent-color: #0f6cbf;
+    accent-color: var(--bs-primary, #0f6cbf);
     cursor: pointer;
 }
 
@@ -81,7 +81,7 @@
 }
 
 .tool_autoflow-runas strong {
-    color: #1d2125;
+    color: var(--bs-body-color, #1d2125);
 }
 
 .tool_autoflow-status {
@@ -168,8 +168,6 @@
     margin: .75rem 0 .4rem;
     font-size: .8rem;
     font-weight: 700;
-    letter-spacing: .04em;
-    text-transform: uppercase;
     color: var(--af-muted);
 }
 
@@ -183,12 +181,23 @@
     margin-bottom: .3rem;
     padding: .35rem .6rem;
     border: 1px solid var(--af-border);
-    border-left: 4px solid var(--af-accent, var(--af-border));
     border-radius: .375rem;
     background: #fff;
-    color: #1d2125;
+    color: var(--bs-body-color, #1d2125);
     font-size: .9rem;
-    text-align: left;
+    text-align: start;
+}
+
+/* What kind of step it is: the same dot in the palette and on the canvas. */
+.tool_autoflow-palette-item::before,
+.tool_autoflow-node-label::before {
+    content: "";
+    display: inline-block;
+    width: .625rem;
+    height: .625rem;
+    margin-inline-end: .5rem;
+    border-radius: 50%;
+    background: var(--af-accent, #8f959e);
 }
 
 .tool_autoflow-palette-item:hover {
@@ -225,7 +234,6 @@
     min-width: 11rem;
     padding: .5rem .75rem;
     border: 1px solid #c4c9ce;
-    border-top: 4px solid var(--af-accent, #8f959e);
     border-radius: .5rem;
     background: #fff;
     box-shadow: 0 1px 2px rgba(29, 33, 37, .08);
@@ -233,12 +241,11 @@
 
 .tool_autoflow-node.is-selected {
     border-color: var(--af-trigger);
-    border-top-color: var(--af-accent, var(--af-trigger));
     box-shadow: 0 0 0 3px rgba(15, 108, 191, .25);
 }
 
 .tool_autoflow-node.has-problem {
-    border-color: #ca3120;
+    border-color: var(--bs-danger, #ca3120);
     box-shadow: 0 0 0 3px rgba(202, 49, 32, .2);
 }
 
@@ -286,7 +293,7 @@
     font-size: 1rem;
     letter-spacing: 0;
     text-transform: none;
-    color: #1d2125;
+    color: var(--bs-body-color, #1d2125);
 }
 
 .tool_autoflow-inspector-help,
@@ -312,7 +319,7 @@
 
 .tool_autoflow-inspector .is-required::after {
     content: " *";
-    color: #ca3120;
+    color: var(--bs-danger, #ca3120);
 }
 
 .tool_autoflow-problems {
@@ -328,9 +335,45 @@
     margin: 0;
 }
 
+/* Narrow screens: the steps become one row you swipe, so the workflow itself is in view. */
 @media (max-width: 991px) {
     .tool_autoflow-body {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tool_autoflow-palette {
+        display: flex;
+        gap: 1.25rem;
+        overflow-x: auto;
+        padding-bottom: .5rem;
+        scroll-snap-type: x proximity;
+    }
+
+    .tool_autoflow-palette > div {
+        flex: 0 0 auto;
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-rows: auto auto;
+        gap: 0 .5rem;
+        scroll-snap-align: start;
+    }
+
+    .tool_autoflow-palette h4 {
+        grid-row: 1;
+        grid-column: 1 / -1;
+        margin-top: 0;
+    }
+
+    .tool_autoflow-palette-item {
+        grid-row: 2;
+        width: auto;
+        min-height: 2.75rem;
+        padding-inline: .75rem;
+        white-space: nowrap;
+    }
+
+    .tool_autoflow-canvas {
+        height: min(600px, 65vh);
     }
 }
 

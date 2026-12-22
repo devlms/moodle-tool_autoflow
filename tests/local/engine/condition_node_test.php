@@ -20,6 +20,8 @@ namespace tool_autoflow\local\engine;
 
 use tool_autoflow\local\engine\nodes\condition_node;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\local\engine\nodes\condition_node::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\local\engine\node_result::class)]
 /**
  * Tests for the condition node.
  *
@@ -88,6 +90,7 @@ final class condition_node_test extends \basic_testcase {
         ];
     }
 
+    #[\PHPUnit\Framework\Attributes\DataProvider('cases')]
     /**
      * Each operator picks the right branch.
      *

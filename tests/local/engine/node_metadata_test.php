@@ -23,6 +23,11 @@ use tool_autoflow\local\engine\nodes\log_node;
 use tool_autoflow\local\engine\nodes\set_variable_node;
 use tool_autoflow\local\engine\nodes\trigger_node;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\local\engine\nodes\condition_node::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\local\engine\nodes\log_node::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\local\engine\nodes\set_variable_node::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\local\engine\nodes\trigger_node::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_autoflow\local\engine\param::class)]
 /**
  * Tests for what nodes say about themselves, which the editor palette shows.
  *

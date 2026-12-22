@@ -20,6 +20,7 @@ use core_external\external_api;
 use core_external\external_function_parameters;
 use core_external\external_single_structure;
 use core_external\external_value;
+use tool_autoflow\local\names;
 use tool_autoflow\local\node_catalogue;
 use tool_autoflow\local\workflow_store;
 
@@ -37,7 +38,7 @@ class get_editor extends external_api {
         'selectnode', 'deletenode', 'problems', 'saving', 'savefailed', 'branch:true', 'branch:false', 'choose', 'workflowruns',
         'cat:trigger', 'cat:logic', 'cat:action', 'cat:moodle', 'error:notrigger', 'error:manytriggers', 'error:duplicateid',
         'error:danglingedge', 'error:cycle', 'error:unreachable', 'invalidjson', 'runsas', 'searchusers', 'nousersfound',
-        'moreusers', 'emptycanvas'];
+        'moreusers', 'emptycanvas', 'ph:trigger.userid', 'ph:trigger.relateduserid', 'ph:trigger.courseid'];
 
     /**
      * Parameters.
@@ -80,6 +81,7 @@ class get_editor extends external_api {
             'events' => json_encode(node_catalogue::events()),
             'functions' => json_encode(node_catalogue::functions()),
             'strings' => json_encode($strings),
+            'names' => json_encode((object) (new names())->in_graph(json_decode($workflow->graph, true) ?: [])),
             'runasuserid' => (int) $runas->id,
             'runasname' => fullname($runas),
             'canchooserunas' => has_capability('moodle/user:loginas', $context),
@@ -101,6 +103,7 @@ class get_editor extends external_api {
             'events' => new external_value(PARAM_RAW, 'Event class names JSON'),
             'functions' => new external_value(PARAM_RAW, 'Web service function names JSON'),
             'strings' => new external_value(PARAM_RAW, 'Interface strings JSON'),
+            'names' => new external_value(PARAM_RAW, 'Names of the ids in the graph, JSON keyed field:value'),
             'runasuserid' => new external_value(PARAM_INT, 'User the workflow runs as'),
             'runasname' => new external_value(PARAM_TEXT, 'Full name of that user'),
             'canchooserunas' => new external_value(PARAM_BOOL, 'Whether the current user may pick another run-as user'),
