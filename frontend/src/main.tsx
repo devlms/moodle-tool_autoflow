@@ -7,7 +7,7 @@ import { moodleClient } from './ajax';
 /** Mounts the editor on every [data-tool-autoflow-editor] element that edit.php prints. */
 function boot() {
   document.querySelectorAll<HTMLElement>('[data-tool-autoflow-editor]').forEach((element) => {
-    createRoot(element).render(<App client={moodleClient} workflowid={Number(element.dataset.workflowId ?? 0)} />);
+    createRoot(element).render(<App client={moodleClient} workflowid={Number(element.dataset.workflowId ?? 0)} loading={element.dataset.loading} />);
   });
 }
 

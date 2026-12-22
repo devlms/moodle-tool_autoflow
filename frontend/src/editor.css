@@ -39,7 +39,7 @@
     padding: .75rem 1rem;
     border: 1px solid var(--af-border);
     border-radius: .5rem;
-    background: #f8f9fa;
+    background: var(--bs-tertiary-bg, #f8f9fa);
 }
 
 .tool_autoflow-toolbar-main,
@@ -124,7 +124,7 @@
     list-style: none;
     border: 1px solid var(--af-border);
     border-radius: .375rem;
-    background: #fff;
+    background: var(--bs-body-bg, #fff);
     box-shadow: 0 .5rem 1rem rgba(29, 33, 37, .12);
 }
 
@@ -141,7 +141,7 @@
 
 .tool_autoflow-options [role="option"].is-active,
 .tool_autoflow-options [role="option"]:hover {
-    background: #e7f1fa;
+    background: var(--bs-primary-bg-subtle, #e7f1fa);
 }
 
 .tool_autoflow-option-identity {
@@ -182,7 +182,7 @@
     padding: .35rem .6rem;
     border: 1px solid var(--af-border);
     border-radius: .375rem;
-    background: #fff;
+    background: var(--bs-body-bg, #fff);
     color: var(--bs-body-color, #1d2125);
     font-size: .9rem;
     text-align: start;
@@ -201,7 +201,7 @@
 }
 
 .tool_autoflow-palette-item:hover {
-    background: #f1f3f5;
+    background: var(--bs-secondary-bg, #f1f3f5);
 }
 
 .tool_autoflow-palette-item:focus-visible {
@@ -214,7 +214,7 @@
     height: 600px;
     border: 1px solid var(--af-border);
     border-radius: .5rem;
-    background: #fbfbfc;
+    background: var(--bs-tertiary-bg, #fbfbfc);
     overflow: hidden;
 }
 
@@ -233,9 +233,9 @@
 .tool_autoflow-node {
     min-width: 11rem;
     padding: .5rem .75rem;
-    border: 1px solid #c4c9ce;
+    border: 1px solid var(--bs-border-color, #c4c9ce);
     border-radius: .5rem;
-    background: #fff;
+    background: var(--bs-body-bg, #fff);
     box-shadow: 0 1px 2px rgba(29, 33, 37, .08);
 }
 
@@ -286,7 +286,7 @@
     padding: .25rem 1rem 1rem;
     border: 1px solid var(--af-border);
     border-radius: .5rem;
-    background: #fff;
+    background: var(--bs-body-bg, #fff);
 }
 
 .tool_autoflow-inspector h4:first-child {
@@ -380,4 +380,23 @@
 /* React Flow's attribution link is #999 on white by default, under the WCAG AA contrast ratio. */
 .tool_autoflow-editor .react-flow__attribution a {
     color: var(--af-muted);
+}
+
+/* React Flow's own colours follow the theme too, so the canvas stays readable in a dark one. */
+.tool_autoflow-editor .react-flow {
+    --xy-edge-stroke: var(--bs-secondary-color, #8f959e);
+    --xy-handle-background-color: var(--bs-body-color, #1d2125);
+    --xy-handle-border-color: var(--bs-body-bg, #fff);
+    --xy-background-pattern-dots-color: var(--bs-border-color, #c4c9ce);
+    --xy-controls-button-background-color: var(--bs-body-bg, #fff);
+    --xy-controls-button-background-color-hover: var(--bs-secondary-bg, #f1f3f5);
+    --xy-controls-button-color: var(--bs-body-color, #1d2125);
+    --xy-controls-button-color-hover: var(--bs-body-color, #1d2125);
+    --xy-controls-button-border-color: var(--bs-border-color, #dee2e6);
+    --xy-attribution-background-color: transparent;
+}
+
+.tool_autoflow-loading {
+    padding: 2rem 0;
+    color: var(--bs-secondary-color, #5b6269);
 }

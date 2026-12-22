@@ -34,7 +34,7 @@
 .tool_autoflow-run {
     border: 1px solid var(--bs-border-color, #dee2e6);
     border-radius: .5rem;
-    background: #fff;
+    background: var(--bs-body-bg, #fff);
     margin-bottom: .75rem;
 }
 
@@ -79,7 +79,7 @@
     display: inline-flex;
     align-items: center;
     gap: .35rem;
-    color: #495057;
+    color: var(--bs-body-color, #495057);
 }
 
 .tool_autoflow-run-user .userpicture,
@@ -162,7 +162,7 @@
 
 .tool_autoflow-step.is-failed .tool_autoflow-step-status,
 .tool_autoflow-step-error {
-    color: #b02a1b;
+    color: var(--bs-danger-text-emphasis, #b02a1b);
 }
 
 .tool_autoflow-step-error {
@@ -200,7 +200,7 @@
 }
 
 .tool_autoflow-raw summary {
-    color: var(--bs-primary, #0f6cbf);
+    color: var(--bs-link-color, #0f6cbf);
     cursor: pointer;
 }
 
@@ -210,7 +210,7 @@
     margin: .25rem 0 0;
     padding: .5rem;
     border-radius: .25rem;
-    background-color: #f8f9fa;
+    background-color: var(--bs-tertiary-bg, #f8f9fa);
 }
 
 /* Workflow list. */

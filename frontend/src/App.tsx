@@ -129,10 +129,11 @@ function ParamField({ param, value, onChange, strings }: {
 export interface AppProps {
   client: Client;
   workflowid: number;
+  loading?: string;
 }
 
 /** The workflow editor: toolbar, palette, canvas, node settings and problems. */
-export function App({ client, workflowid }: AppProps) {
+export function App({ client, workflowid, loading }: AppProps) {
   const [data, setData] = useState<EditorData | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [nodes, setNodes, onNodesChange] = useNodesState<FlowNode>([]);
@@ -168,7 +169,11 @@ export function App({ client, workflowid }: AppProps) {
     return <div role="alert" className="alert alert-danger">{loadError}</div>;
   }
   if (data === null) {
-    return <div className="tool_autoflow-loading" aria-busy="true" />;
+    return (
+      <div className="tool_autoflow-loading" aria-busy="true">
+        <span className="spinner-border spinner-border-sm" aria-hidden="true" /> {loading}
+      </div>
+    );
   }
   const strings = data.strings;
   const graph = fromFlow(nodes, edges);

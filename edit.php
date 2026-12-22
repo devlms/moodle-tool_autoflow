@@ -41,9 +41,13 @@ $PAGE->navbar->add(get_string($id ? 'editworkflow' : 'newworkflow', 'tool_autofl
 
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string($id ? 'editworkflow' : 'newworkflow', 'tool_autoflow'));
-echo html_writer::div('', 'tool_autoflow-editor-root', [
+// The same line the editor shows while it fetches the workflow, so a slow connection never sees an empty page.
+$loading = get_string('loadinghelp');
+$spinner = html_writer::span('', 'spinner-border spinner-border-sm', ['aria-hidden' => 'true']);
+echo html_writer::div(html_writer::div($spinner . ' ' . $loading, 'tool_autoflow-loading'), 'tool_autoflow-editor-root', [
     'data-tool-autoflow-editor' => '',
     'data-workflow-id' => $id,
+    'data-loading' => $loading,
     'data-list-url' => (new moodle_url('/admin/tool/autoflow/index.php'))->out(false),
 ]);
 echo $OUTPUT->footer();
