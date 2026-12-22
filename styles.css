@@ -88,6 +88,12 @@
 }
 
 .tool_autoflow-run-user .userinitials {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
     font-size: .65rem;
 }
 
@@ -289,11 +295,7 @@
         justify-self: start;
     }
 
-    .tool_autoflow-run-user .userinitials {
-    font-size: .65rem;
-}
-
-.tool_autoflow-run-time {
+    .tool_autoflow-run-time {
         flex-basis: 100%;
         margin-left: 1.25rem;
     }
